@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Therese Clementine’s Birthday RSVP</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(180deg, #ffe4ec, #ffd6e8);
+      color: #333;
+      text-align: center;
+      padding: 2rem;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      color: #e91e63;
+      font-size: 2.2rem;
+      margin-top: 0.5rem;
+    }
+
+    p {
+      margin-bottom: 2rem;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      max-width: 400px;
+      margin: 2rem auto;
+      padding: 2rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    label {
+      display: block;
+      margin: 1rem 0 0.5rem;
+      font-weight: 600;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.7rem;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+
+    button {
+      background: #e91e63;
+      color: white;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      font-size: 1rem;
+      border-radius: 30px;
+      margin-top: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #d81b60;
+    }
+
+    .thankyou {
+      display: none;
+      color: #4caf50;
+      font-weight: bold;
+      margin-top: 1rem;
+    }
+
+    /* Balloons */
+    .balloon {
+      position: absolute;
+      width: 60px;
+      height: 80px;
+      background-color: #ff8ebf;
+      border-radius: 50% 50% 45% 45%;
+      animation: float 6s ease-in-out infinite;
+      opacity: 0.9;
+      z-index: 1;
+    }
+
+    .balloon::after {
+      content: '';
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      width: 2px;
+      height: 20px;
+      background: #999;
+      transform: translateX(-50%);
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-30px); }
+    }
+
+    .balloon:nth-child(1) {
+      left: 5%;
+      background-color: #f48fb1;
+      animation-delay: 0s;
+    }
+
+    .balloon:nth-child(2) {
+      left: 15%;
+      background-color: #ffb6c1;
+      animation-delay: 1s;
+    }
+
+    .balloon:nth-child(3) {
+      left: 80%;
+      background-color: #f06292;
+      animation-delay: 2s;
+    }
+
+    /* Cake emoji decoration */
+    .cake {
+      font-size: 4rem;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="balloon"></div>
+  <div class="balloon"></div>
+  <div class="balloon"></div>
+
+  <div class="cake">🎂</div>
+  <h1>You're Invited!</h1>
+  <p>
+    Join us for <b>Therese Clementine A. Gonzales’ Birthday</b><br />
+    on <b>November 8, 2025</b> from <b>1:00 PM to 3:00 PM</b><br />
+    at <b>M. Concepcion Ave, corner R. Jabson St, Pasig</b>.
+  </p>
+
+  <div class="card">
+    <h2>RSVP Form</h2>
+    <form id="rsvpForm">
+      <label for="name">Your Name:</label>
+      <input type="text" id="name" name="name" required />
+
+      <label for="attendance">Can you attend?</label>
+      <select id="attendance" name="attendance" required>
+        <option value="">Select...</option>
+        <option value="Yes">Yes, I’ll be there!</option>
+        <option value="No">Sorry, can’t make it.</option>
+      </select>
+
+      <label for="message">Message (optional):</label>
+      <textarea id="message" name="message" rows="3" placeholder="Any notes or greetings..."></textarea>
+
+      <button type="submit">Send RSVP</button>
+      <p class="thankyou">🎈 Thank you! Your response has been recorded.</p>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('rsvpForm');
+    const thankyou = document.querySelector('.thankyou');
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      thankyou.style.display = 'block';
+      form.reset();
+    });
+  </script>
+</body>
+</html>
